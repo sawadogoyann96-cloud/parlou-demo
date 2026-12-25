@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b141a" />
+    <meta
+      name="description"
+      content="Testez en direct Parlou, le bot WhatsApp pour les commerces de Ouagadougou : catalogue, commande, mise en pause. Gratuit et sans inscription."
+    />
+    <title>Parlou — Testez votre bot WhatsApp en direct</title>
+    <style>
+      :root {
+        --bg: #0b141a;
+        --bg-soft: #0f1a21;
+        --panel: #111b21;
+        --panel-2: #202c33;
+        --panel-3: #2a3942;
+        --line: #26363f;
+        --text: #e9edef;
+        --muted: #8fa1aa;
+        --green: #25d366;
+        --green-deep: #005c4b;
+        --green-dark: #04231a;
+        --amber: #ffb066;
+        --amber-bg: rgba(255, 160, 80, 0.14);
+        --danger: #ff8a6b;
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: 96px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .wrap {
+        width: min(100% - 32px, 1080px);
+        margin-inline: auto;
+      }
+
+      /* En-tête court */
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: rgba(11, 20, 26, 0.92);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        color: var(--green);
+      }
+
+      /* Intro */
+      .intro {
+        padding: 34px 0 10px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--green);
+        background: rgba(37, 211, 102, 0.12);
+        border: 1px solid rgba(37, 211, 102, 0.28);
+      }
+
+      h1 {
+        margin: 0 auto 12px;
+        max-width: 760px;
+        font-size: clamp(28px, 5.6vw, 46px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      h1 span {
+        color: var(--green);
+      }
+
+      .lead {
+        margin: 0 auto;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+
+      /* Secteurs */
+      .sectors {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 22px 0 18px;
+      }
+
+      .sector-tab {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .sector-tab:hover {
+        border-color: var(--panel-3);
+      }
+
+      .sector-tab.is-active {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--green-dark);
+      }
+
+      .sector-tab:focus-visible,
+      .chip:focus-visible,
+      .send:focus-visible,
+      .btn:focus-visible,
+      .composer input:focus-visible,
+      .absent-form input:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+
+      /* Simulateur */
+      .sim {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .phone {
+        width: 100%;
+        max-width: 420px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .wa-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        background: var(--panel-2);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wa-id {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .wa-avatar {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #128c7e, #075e54);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+
+      .wa-id-copy {
+        min-width: 0;
+      }
+
+      .wa-id-copy strong {
+        display: block;
+        font-size: 14.5px;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .wa-id-copy span {
+        display: block;
+        font-size: 11.5px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .badge i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .badge--open {
+        color: var(--green);
+        background: rgba(37, 211, 102, 0.14);
+        border: 1px solid rgba(37, 211, 102, 0.32);
+      }
+
+      .badge--paused {
+        color: var(--amber);
+        background: var(--amber-bg);
+        border: 1px solid rgba(255, 160, 80, 0.36);
+        animation: badge-pulse 1.8s ease-in-out infinite;
+      }
+
+      @keyframes badge-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 160, 80, 0.28);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(255, 160, 80, 0);
+        }
+      }
+
+      .chat {
+        height: clamp(300px, 46vh, 400px);
+        overflow-y: auto;
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 18px 18px;
+        overscroll-behavior: contain;
+      }
+
+      .msg {
+        display: flex;
+      }
+
+      .msg--me {
+        justify-content: flex-end;
+      }
+
+      .bubble {
+        max-width: 86%;
+        padding: 7px 10px 5px;
+        border-radius: 11px;
+        font-size: 14.5px;
+        line-height: 1.42;
+        white-space: pre-line;
+        word-break: break-word;
+      }
+
+      .msg--bot .bubble {
+        background: var(--panel-2);
+        border-top-left-radius: 3px;
+      }
+
+      .msg--me .bubble {
+        background: var(--green-deep);
+        border-top-right-radius: 3px;
+      }
+
+      .bubble-tag {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(233, 237, 239, 0.72);
+        margin-bottom: 2px;
+      }
+
+      .bubble-time {
+        display: block;
+        text-align: right;
+        font-size: 10.5px;
+        color: rgba(233, 237, 239, 0.52);
+        margin-top: 3px;
+      }
+
+      .bubble--typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+      }
+
+      .typing-label {
+        font-size: 12px;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .dots {
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .dots i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--muted);
+        animation: dot-blink 1.2s infinite ease-in-out;
+      }
+
+      .dots i:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+
+      .dots i:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+
+      @keyframes dot-blink {
+        0%,
+        80%,
+        100% {
+          opacity: 0.25;
+          transform: translateY(0);
+        }
+        40% {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+
+      .client-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 10px;
+        background: var(--bg-soft);
+        border-top: 1px solid var(--line);
+      }
+
+      .chip {
+        border: 1px solid var(--panel-3);
+        background: var(--panel-2);
+        color: #dbe4e8;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .chip:hover:not(:disabled) {
+        background: #2a3942;
+        border-color: #3b515c;
+      }
+
+      .chip:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .chip--ghost {
+        background: transparent;
+        color: var(--muted);
+      }
+
+      .chip--owner {
+        background: rgba(255, 160, 80, 0.09);
+        border-color: rgba(255, 160, 80, 0.34);
+        color: var(--amber);
+      }
+
+      .chip--owner:hover:not(:disabled) {
+        background: rgba(255, 160, 80, 0.18);
+        border-color: rgba(255, 160, 80, 0.5);
+      }
+
+      .composer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px 10px;
+        background: var(--panel-2);
+      }
+
+      .composer input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 14px;
+        background: var(--panel-3);
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      .composer input::placeholder {
+        color: #7b8f99;
+      }
+
+      .send {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--green);
+        color: var(--green-dark);
+      }
+
+      .send:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      /* Console gérant */
+      .owner-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px;
+      }
+
+      .owner-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .owner-pill {
+        flex: 0 0 auto;
+        padding: 4px 9px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--amber);
+        background: var(--amber-bg);
+        border: 1px solid rgba(255, 160, 80, 0.3);
+      }
+
+      .owner-head strong {
+        display: block;
+        font-size: 14.5px;
+        line-height: 1.25;
+      }
+
+      .owner-head span.owner-sub {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .owner-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .absent-form {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .absent-form[hidden] {
+        display: none;
+      }
+
+      .absent-form input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--panel-3);
+        border-radius: 999px;
+        background: var(--panel-2);
+        padding: 8px 12px;
+        font-size: 13.5px;
+      }
+
+      .owner-hint {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .owner-hint code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: var(--panel-2);
+        color: #cdd9de;
+      }
+
+      .demo-note {
+        margin: 2px 0 0;
+        max-width: 420px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      .section {
+        padding: 40px 0 8px;
+      }
+
+      .section-head {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .section-head p {
+        margin: 0 0 6px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(23px, 3.6vw, 32px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      /* Avantages */
+      .benefits {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr;
+      }
+
+      .benefit {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+
+      .benefit-num {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 10px;
+        border-radius: 9px;
+        background: rgba(37, 211, 102, 0.12);
+        border: 1px solid rgba(37, 211, 102, 0.28);
+        color: var(--green);
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .benefit h3 {
+        margin: 0 0 6px;
+        font-size: 16.5px;
+      }
+
+      .benefit p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Tarifs */
+      .plans {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr;
+      }
+
+      .plan {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 16px;
+      }
+
+      .plan--featured {
+        border-color: rgba(37, 211, 102, 0.55);
+        background: linear-gradient(180deg, rgba(37, 211, 102, 0.08), rgba(17, 27, 33, 0) 45%), var(--panel);
+      }
+
+      .plan-tag {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--green-dark);
+      }
+
+      .plan h3 {
+        margin: 0 0 2px;
+        font-size: 18px;
+      }
+
+      .plan-sub {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .plan-price {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-bottom: 2px;
+      }
+
+      .plan-price strong {
+        font-size: 25px;
+        letter-spacing: -0.02em;
+      }
+
+      .plan-price span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .plan-setup {
+        margin: 0 0 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .plan ul {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+        display: grid;
+        gap: 7px;
+        font-size: 13.5px;
+      }
+
+      .plan li {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .plan li::before {
+        content: '✓';
+        color: var(--green);
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .plan .btn {
+        margin-top: auto;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: var(--green);
+        color: var(--green-dark);
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        transition: filter 0.15s ease, background 0.15s ease;
+      }
+
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+
+      .btn--outline {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--panel-3);
+      }
+
+      .btn--outline:hover {
+        background: var(--panel-2);
+      }
+
+      /* CTA final */
+      .final-cta {
+        margin-top: 42px;
+        padding: 30px 18px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(37, 211, 102, 0.1), rgba(17, 27, 33, 0.4));
+        border: 1px solid rgba(37, 211, 102, 0.32);
+        border-radius: 22px;
+      }
+
+      .final-cta h2 {
+        margin-bottom: 8px;
+      }
+
+      .final-cta p {
+        margin: 0 auto 18px;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .final-cta .btn {
+        width: auto;
+        min-width: 240px;
+        max-width: 100%;
+        padding: 14px 24px;
+      }
+
+      .final-note {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .foot {
+        padding: 26px 0 10px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* CTA fixe */
+      .cta-fixed {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 40;
+      }
+
+      .cta-fixed a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--green-dark);
+        font-weight: 800;
+        font-size: 14.5px;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .cta-fixed svg {
+        flex: 0 0 auto;
+      }
+
+      @media (min-width: 720px) {
+        body {
+          padding-bottom: 84px;
+        }
+
+        .benefits {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .plans {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .cta-fixed {
+          left: auto;
+          right: 24px;
+          bottom: 22px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" aria-label="Parlou, accueil">parlou<span>.</span></a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" aria-labelledby="demo-title">
+        <p class="eyebrow">Essai gratuit · sans inscription</p>
+        <h1 id="demo-title">Voyez ce que votre WhatsApp <span>répond tout seul</span>.</h1>
+        <p class="lead">
+          Choisissez votre secteur, écrivez comme un client, puis passez côté gérant pour mettre la boutique en pause. Tout se passe ici,
+          dans votre navigateur.
+        </p>
+      </section>
+
+      <div class="sectors" role="tablist" aria-label="Choisir un secteur">
+        <button type="button" class="sector-tab is-active" role="tab" aria-selected="true" data-sector="fastfood">Fast-Food / Maquis</button>
+        <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="mode">Boutique Mode</button>
+        <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="cosmetiques">Cosmétiques</button>
+      </div>
+
+      <section class="sim" aria-label="Simulateur WhatsApp">
+        <div class="phone" role="group" aria-label="Conversation WhatsApp simulée">
+          <div class="wa-top">
+            <div class="wa-id">
+              <span class="wa-avatar" id="waAvatar" aria-hidden="true">MB</span>
+              <div class="wa-id-copy">
+                <strong id="waName">Maquis Le Baobab</strong>
+                <span id="waSub">Bot Parlou · répond en quelques secondes</span>
+              </div>
+            </div>
+            <span class="badge badge--open" id="statusBadge" role="status" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <span id="statusText">OUVERT</span>
+            </span>
+          </div>
+
+          <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Messages de la conversation"></div>
+
+          <div class="client-bar" aria-label="Actions rapides client">
+            <button type="button" class="chip" data-quick="catalog">Voir le catalogue / prix</button>
+            <button type="button" class="chip" data-quick="order">Passer une commande</button>
+            <button type="button" class="chip chip--ghost" id="resetBtn" title="Réinitialiser la conversation">↺ Réinitialiser</button>
+          </div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <label class="sr-only" for="chatInput">Écrire un message</label>
+            <input
+              id="chatInput"
+              name="message"
+              type="text"
+              placeholder="Écrivez un message…"
+              maxlength="500"
+              enterkeyhint="send"
+              autocomplete="off"
+            />
+            <button type="submit" class="send" id="sendBtn" aria-label="Envoyer le message">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="owner-card" aria-label="Actions rapides du gérant">
+          <div class="owner-head">
+            <span class="owner-pill">Gérant</span>
+            <div>
+              <strong>Côté gérant</strong>
+              <span class="owner-sub">Votre numéro propriétaire pilote la boutique.</span>
+            </div>
+          </div>
+          <div class="owner-actions">
+            <button type="button" class="chip chip--owner" data-cmd="#pause">#pause</button>
+            <button type="button" class="chip chip--owner" data-cmd="#open">#open</button>
+            <button type="button" class="chip chip--owner" data-cmd="#absent">#absent</button>
+          </div>
+          <form class="absent-form" id="absentForm" hidden autocomplete="off">
+            <label class="sr-only" for="absentInput">Message d'absence personnalisé</label>
+            <input id="absentInput" type="text" maxlength="180" value="De retour à 14h, merci !" />
+            <button type="submit" class="chip chip--owner">Enregistrer</button>
+          </form>
+          <p class="owner-hint">
+            Astuce : tapez aussi <code>#absent De retour à 14h, merci !</code> dans le champ de message.
+          </p>
+        </div>
+
+        <p class="demo-note">Simulation gratuite : aucun message n'est envoyé sur WhatsApp.</p>
+      </section>
+
+      <section class="section" aria-labelledby="benefits-title">
+        <div class="section-head">
+          <p>Pourquoi Parlou</p>
+          <h2 id="benefits-title">Trois avantages pour votre commerce.</h2>
+        </div>
+        <div class="benefits">
+          <article class="benefit">
+            <span class="benefit-num" aria-hidden="true">1</span>
+            <h3>Répond 24 h/24</h3>
+            <p>Vos clients ont une réponse même pendant le service. Fini les messages sans réponse et les ventes perdues.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-num" aria-hidden="true">2</span>
+            <h3>Prend les commandes</h3>
+            <p>Le bot montre votre catalogue, calcule le total et note le quartier pour la livraison ou le retrait.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-num" aria-hidden="true">3</span>
+            <h3>Vous gardez la main</h3>
+            <p>Un simple message #pause ferme la boutique. #open la rouvre. Votre message d'absence reste personnalisé.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="plans-title">
+        <div class="section-head">
+          <p>Tarifs en FCFA</p>
+          <h2 id="plans-title">Choisissez votre formule.</h2>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>Essentiel</h3>
+            <p class="plan-sub">Pour démarrer sur WhatsApp</p>
+            <div class="plan-price"><strong>5 000 FCFA</strong><span>/ mois</span></div>
+            <p class="plan-setup">Installation : 15 000 FCFA (une fois)</p>
+            <ul>
+              <li>Réponses automatiques 24 h/24</li>
+              <li>Horaires, adresse et catalogue</li>
+              <li>Message d'absence personnalisé</li>
+            </ul>
+            <a class="btn btn--outline js-wa" href="#" target="_blank" rel="noopener">Choisir Essentiel</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan-tag">Le plus choisi</span>
+            <h3>Standard</h3>
+            <p class="plan-sub">Pour vendre et livrer</p>
+            <div class="plan-price"><strong>10 000 FCFA</strong><span>/ mois</span></div>
+            <p class="plan-setup">Installation : 25 000 FCFA (une fois)</p>
+            <ul>
+              <li>Tout Essentiel</li>
+              <li>Prise de commande avec total</li>
+              <li>Livraison ou retrait sur place</li>
+            </ul>
+            <a class="btn js-wa" href="#" target="_blank" rel="noopener">Choisir Standard</a>
+          </article>
+
+          <article class="plan">
+            <h3>Pro</h3>
+            <p class="plan-sub">Pour aller plus loin</p>
+            <div class="plan-price"><strong>20 000 FCFA</strong><span>/ mois</span></div>
+            <p class="plan-setup">Installation : 40 000 FCFA (une fois)</p>
+            <ul>
+              <li>Tout Standard</li>
+              <li>Réservations et devis</li>
+              <li>Suivi clair des demandes</li>
+            </ul>
+            <a class="btn btn--outline js-wa" href="#" target="_blank" rel="noopener">Choisir Pro</a>
+          </article>
+        </div>
+
+        <div class="final-cta">
+          <h2>Prêt à laisser votre WhatsApp travailler ?</h2>
+          <p>Écrivez-nous sur WhatsApp. Nous installons Parlou sur votre numéro en quelques jours.</p>
+          <a class="btn js-wa" href="#" target="_blank" rel="noopener">Activer mon bot — 56 45 70 07</a>
+          <p class="final-note">Paiement en ligne accepté : Orange Money, Moov Money, carte bancaire.</p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p>Parlou · Bots WhatsApp pour les commerces de Ouagadougou. Les commerces de cette démo sont fictifs.</p>
+      </footer>
+    </main>
+
+    <div class="cta-fixed">
+      <a class="js-wa" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.85-1.27A9.9 9.9 0 1 0 12.04 2Zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.87.75.77-2.8-.2-.3a8.12 8.12 0 1 1 6.73 3.66Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.38.1-.5.11-.11.25-.28.37-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03 0 1.19.87 2.35 1 2.51.12.16 1.71 2.62 4.15 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z" />
+        </svg>
+        Activer mon bot — 56 45 70 07
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ====================================================================
+           Numéro WhatsApp Parlou (Burkina Faso).
+           Format : indicatif pays + numéro, sans « + », sans espace.
+           Affichage humain : 56 45 70 07.
+           ==================================================================== */
+        var WHATSAPP_NUMBER = '22656457007';
+        var WHATSAPP_MESSAGE = 'Bonjour, je veux activer Parlou pour ma boutique';
+        var WHATSAPP_LINK = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
+
+        var SECTORS = {
+          fastfood: {
+            tab: 'Fast-Food / Maquis',
+            name: 'Maquis Le Baobab',
+            initials: 'MB',
+            greeting:
+              "Bonjour et bienvenue au Maquis Le Baobab ! Je peux vous montrer la carte et les prix, prendre votre commande ou vous donner nos horaires. Que puis-je faire pour vous ?",
+            defaultAway: "Nous sommes actuellement fermés. Nous vous répondrons dès la réouverture.",
+            hours: 'Ouvert tous les jours de 11h à 23h.',
+            address: "Avenue Kwame N'Krumah, secteur 4, Ouagadougou.",
+            deliveryFee: 1000,
+            items: [
+              { name: 'Poulet bicyclette + alloco', price: 3000, aliases: ['poulet bicyclette', 'poulet', 'bicyclette', 'alloco'] },
+              { name: 'Riz gras au bœuf', price: 2500, aliases: ['riz gras', 'riz'] },
+              { name: 'Attiéké poisson braisé', price: 3500, aliases: ['attieke', 'poisson braise', 'poisson'] },
+              { name: 'Menu midi complet (plat + boisson)', price: 4000, aliases: ['menu midi', 'menu'] },
+              { name: 'Bissap frais 50 cl', price: 500, aliases: ['bissap', 'boisson', 'jus'] }
+            ]
+          },
+          mode: {
+            tab: 'Boutique Mode',
+            name: 'Wend Panga Style',
+            initials: 'WP',
+            greeting:
+              "Bonjour et bienvenue chez Wend Panga Style ! Je peux vous montrer nos articles et leurs prix, ou prendre votre commande. Comment puis-je vous aider ?",
+            defaultAway: "Nous sommes indisponibles pour le moment. Merci de votre patience.",
+            hours: 'Du lundi au samedi, de 9h à 20h.',
+            address: 'Rue des Artisans, secteur 2, Ouagadougou.',
+            deliveryFee: 1000,
+            items: [
+              { name: 'Robe wax longue', price: 12000, aliases: ['robe wax', 'robe'] },
+              { name: 'Ensemble bazin homme', price: 18000, aliases: ['ensemble bazin', 'ensemble', 'bazin'] },
+              { name: 'Chemise pagne imprimé', price: 7500, aliases: ['chemise', 'pagne'] },
+              { name: 'Foulard assorti', price: 2500, aliases: ['foulard'] },
+              { name: 'Sandales en cuir', price: 9000, aliases: ['sandales', 'sandale', 'cuir'] }
+            ]
+          },
+          cosmetiques: {
+            tab: 'Cosmétiques',
+            name: 'Beauté du Faso',
+            initials: 'BF',
+            greeting:
+              "Bonjour et bienvenue chez Beauté du Faso ! Je peux vous présenter nos produits et nos prix, ou prendre votre commande. Que puis-je faire pour vous ?",
+            defaultAway: "Nous sommes absentes pour le moment. Nous vous répondrons dès notre retour.",
+            hours: 'Du lundi au samedi, de 8h30 à 19h.',
+            address: 'Marché de Dapoya, allée 3, Ouagadougou.',
+            deliveryFee: 1000,
+            items: [
+              { name: 'Beurre de karité pur 200 g', price: 2000, aliases: ['beurre de karite', 'beurre', 'karite'] },
+              { name: 'Savon noir liquide 500 ml', price: 2500, aliases: ['savon noir', 'savon'] },
+              { name: 'Huile de baobab 100 ml', price: 3500, aliases: ['huile de baobab', 'huile', 'baobab'] },
+              { name: 'Masque argile et miel', price: 4500, aliases: ['masque', 'argile'] },
+              { name: 'Coffret soin visage', price: 10000, aliases: ['coffret', 'soin visage', 'soin'] }
+            ]
+          }
+        };
+
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var el = {
+          waAvatar: document.getElementById('waAvatar'),
+          waName: document.getElementById('waName'),
+          waSub: document.getElementById('waSub'),
+          statusBadge: document.getElementById('statusBadge'),
+          statusText: document.getElementById('statusText'),
+          chat: document.getElementById('chat'),
+          composer: document.getElementById('composer'),
+          chatInput: document.getElementById('chatInput'),
+          sendBtn: document.getElementById('sendBtn'),
+          resetBtn: document.getElementById('resetBtn'),
+          absentForm: document.getElementById('absentForm'),
+          absentInput: document.getElementById('absentInput'),
+          tabs: Array.prototype.slice.call(document.querySelectorAll('.sector-tab')),
+          quickButtons: Array.prototype.slice.call(document.querySelectorAll('[data-quick]')),
+          cmdButtons: Array.prototype.slice.call(document.querySelectorAll('[data-cmd]')),
+          waLinks: Array.prototype.slice.call(document.querySelectorAll('.js-wa'))
+        };
+
+        var states = {};
+        var currentKey = 'fastfood';
+
+        function nowTime() {
+          var d = new Date();
+          return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+
+        function money(value) {
+          return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(value)) + ' FCFA';
+        }
+
+        function norm(value) {
+          return String(value || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[’']/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+
+        function escapeRe(value) {
+          return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function wait(ms) {
+          return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+          });
+        }
+
+        function createState(key) {
+          var sec = SECTORS[key];
+          return {
+            key: key,
+            open: true,
+            away: sec.defaultAway,
+            step: 'idle',
+            cart: [],
+            busy: false,
+            token: 0,
+            reduced: reducedMotion,
+            messages: [{ from: 'bot', text: sec.greeting, time: nowTime() }]
+          };
+        }
+
+        function getState(key) {
+          if (!states[key]) states[key] = createState(key);
+          return states[key];
+        }
+
+        function current() {
+          return getState(currentKey);
+        }
+
+        function isCurrent(s) {
+          return s === states[currentKey];
+        }
+
+        function menuLines(sec) {
+          return sec.items
+            .map(function (item, index) {
+              return index + 1 + '. ' + item.name + ' — ' + money(item.price);
+            })
+            .join('\n');
+        }
+
+        function cartTotal(cart) {
+          return cart.reduce(function (sum, line) {
+            return sum + line.item.price * line.qty;
+          }, 0);
+        }
+
+        function cartLines(cart) {
+          return cart
+            .map(function (line) {
+              return '• ' + line.qty + ' × ' + line.item.name + ' — ' + money(line.qty * line.item.price);
+            })
+            .join('\n');
+        }
+
+        function buildMsg(m) {
+          var row = document.createElement('div');
+          row.className = 'msg ' + (m.from === 'bot' ? 'msg--bot' : 'msg--me');
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble';
+          if (m.from === 'owner') {
+            var tag = document.createElement('span');
+            tag.className = 'bubble-tag';
+            tag.textContent = 'Gérant';
+            bubble.appendChild(tag);
+            bubble.appendChild(document.createTextNode(m.text));
+          } else {
+            bubble.appendChild(document.createTextNode(m.text));
+          }
+          var time = document.createElement('span');
+          time.className = 'bubble-time';
+          time.textContent = m.time;
+          bubble.appendChild(time);
+          row.appendChild(bubble);
+          return row;
+        }
+
+        function buildTyping() {
+          var row = document.createElement('div');
+          row.className = 'msg msg--bot';
+          row.setAttribute('aria-label', "Le bot est en train d'écrire");
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble bubble--typing';
+          var label = document.createElement('span');
+          label.className = 'typing-label';
+          label.textContent = 'en train d’écrire';
+          var dots = document.createElement('span');
+          dots.className = 'dots';
+          dots.setAttribute('aria-hidden', 'true');
+          for (var i = 0; i < 3; i += 1) dots.appendChild(document.createElement('i'));
+          bubble.appendChild(label);
+          bubble.appendChild(dots);
+          row.appendChild(bubble);
+          return row;
+        }
+
+        function renderChat() {
+          var s = current();
+          var frag = document.createDocumentFragment();
+          s.messages.forEach(function (m) {
+            frag.appendChild(buildMsg(m));
+          });
+          if (s.busy) frag.appendChild(buildTyping());
+          el.chat.replaceChildren(frag);
+          el.chat.scrollTop = el.chat.scrollHeight;
+        }
+
+        function updateUI() {
+          var s = current();
+          var sec = SECTORS[s.key];
+          el.waAvatar.textContent = sec.initials;
+          el.waName.textContent = sec.name;
+          el.waSub.textContent = s.open ? 'Bot Parlou · répond en quelques secondes' : 'Bot Parlou · en pause';
+          el.statusBadge.className = 'badge ' + (s.open ? 'badge--open' : 'badge--paused');
+          el.statusText.textContent = s.open ? 'OUVERT' : 'EN PAUSE';
+          el.statusBadge.setAttribute('aria-label', s.open ? 'Boutique ouverte' : 'Boutique en pause');
+          el.sendBtn.disabled = s.busy;
+          el.chatInput.setAttribute('aria-busy', String(s.busy));
+          el.quickButtons.concat(el.cmdButtons).forEach(function (button) {
+            button.disabled = s.busy;
+          });
+          var ownerSubmit = el.absentForm.querySelector('button');
+          if (ownerSubmit) ownerSubmit.disabled = s.busy;
+        }
+
+        function isCurrentBusy() {
+          return current().busy;
+        }
+
+        async function botSay(s, replies) {
+          var token = s.token;
+          s.busy = true;
+          if (isCurrent(s)) {
+            renderChat();
+            updateUI();
+          }
+          for (var i = 0; i < replies.length; i += 1) {
+            var text = replies[i];
+            var delay = s.reduced ? 60 : Math.min(1200, 420 + text.length * 5);
+            await wait(delay);
+            if (s.token !== token) return;
+            s.messages.push({ from: 'bot', text: text, time: nowTime() });
+            if (isCurrent(s)) renderChat();
+          }
+          if (s.token !== token) return;
+          s.busy = false;
+          if (isCurrent(s)) {
+            renderChat();
+            updateUI();
+          }
+        }
+
+        function parseItems(sec, t) {
+          var found = [];
+          sec.items.forEach(function (item) {
+            var qty = 0;
+            item.aliases.forEach(function (alias) {
+              var a = escapeRe(norm(alias)) + 's?';
+              var withQty = new RegExp('(\\d{1,3})\\s*(?:x|×)?\\s*(?:de\\s+|du\\s+|des\\s+)?' + a);
+              var match = withQty.exec(t);
+              if (match) {
+                qty = Math.min(20, Math.max(1, parseInt(match[1], 10) || 1));
+                return;
+              }
+              if (qty === 0) {
+                var alone = new RegExp('(?:^|[^a-z0-9])' + a + '(?:[^a-z0-9]|$)');
+                if (alone.test(t)) qty = 1;
+              }
+            });
+            if (qty > 0) found.push({ item: item, qty: qty });
+          });
+          return found;
+        }
+
+        function mergeItems(s, parsed) {
+          parsed.forEach(function (line) {
+            var existing = s.cart.find(function (entry) {
+              return entry.item.name === line.item.name;
+            });
+            if (existing) {
+              existing.qty = Math.min(50, existing.qty + line.qty);
+            } else {
+              s.cart.push({ item: line.item, qty: line.qty });
+            }
+          });
+        }
+
+        function addOrderItems(s, parsed) {
+          var sec = SECTORS[s.key];
+          mergeItems(s, parsed);
+          s.step = 'delivery';
+          botSay(s, [
+            'C’est noté :\n' +
+              cartLines(s.cart) +
+              '\nTotal des articles : ' +
+              money(cartTotal(s.cart)) +
+              '\n\nC’est pour une livraison ou un retrait sur place ? Si c’est une livraison, indiquez votre quartier.'
+          ]);
+        }
+
+        function startOrder(s, rawText) {
+          var sec = SECTORS[s.key];
+          var parsed = rawText ? parseItems(sec, norm(rawText)) : [];
+          if (parsed.length) {
+            s.cart = [];
+            addOrderItems(s, parsed);
+            return;
+          }
+          s.cart = [];
+          s.step = 'choosing';
+          botSay(s, [
+            'Avec plaisir ! Voici ce que vous pouvez commander :\n' +
+              menuLines(sec) +
+              '\n\nÉcrivez les articles et les quantités, par exemple : « 2 ' +
+              sec.items[0].name.toLowerCase() +
+              ' ».'
+          ]);
+        }
+
+        function showCatalog(s) {
+          var sec = SECTORS[s.key];
+          var suffix =
+            s.step === 'choosing'
+              ? 'Répondez avec le nom de l’article et la quantité.'
+              : 'Pour commander, cliquez sur « Passer une commande » ou écrivez le nom de l’article.';
+          botSay(s, ['Voici notre catalogue :\n\n' + menuLines(sec) + '\n\n' + suffix]);
+        }
+
+        function cleanQuartier(raw) {
+          var q = String(raw || '').replace(/\s+/g, ' ').trim();
+          var lead = /^(?:livraison|livrer|quartier|au|aux|à|a|de|du)\b[\s,:;-]*/i;
+          var guard = 0;
+          while (lead.test(q) && guard < 5) {
+            q = q.replace(lead, '');
+            guard += 1;
+          }
+          q = q.replace(/[.!?]+$/, '').trim();
+          if (!q) return 'Ouagadougou';
+          return q.charAt(0).toUpperCase() + q.slice(1);
+        }
+
+        function finishOrder(s, rawText, t) {
+          var sec = SECTORS[s.key];
+          var total = cartTotal(s.cart);
+          var isPickup = /(retrait|emporter|sur place|retirer|viens chercher|pas de livraison)/.test(t);
+          var recap = cartLines(s.cart);
+          s.step = 'idle';
+          s.cart = [];
+          if (isPickup) {
+            botSay(s, [
+              'Commande enregistrée ✓\n\n' +
+                recap +
+                '\nTotal à payer sur place : ' +
+                money(total) +
+                '\nRetrait : ' +
+                sec.address +
+                '\n\nMerci ! Un membre de l’équipe vous confirme l’heure de retrait.'
+            ]);
+            return;
+          }
+          var quartier = cleanQuartier(rawText);
+          var grandTotal = total + sec.deliveryFee;
+          botSay(s, [
+            'Commande enregistrée ✓\n\n' +
+              recap +
+              '\nFrais de livraison : ' +
+              money(sec.deliveryFee) +
+              '\nTotal à payer : ' +
+              money(grandTotal) +
+              '\nLivraison au quartier : ' +
+              quartier +
+              '\n\nMerci ! Un livreur vous appelle avant de partir.'
+          ]);
+        }
+
+        function openAbsentPanel() {
+          el.absentForm.hidden = false;
+          el.absentInput.focus();
+        }
+
+        function ownerCommand(s, raw) {
+          var sec = SECTORS[s.key];
+          if (/^#pause\b/i.test(raw)) {
+            s.open = false;
+            botSay(s, [
+              'Bot mis en pause. Les clients reçoivent uniquement votre message d’absence :\n« ' +
+                s.away +
+                ' »\nTapez #open pour réactiver la boutique.'
+            ]);
+            return;
+          }
+          if (/^#open\b/i.test(raw)) {
+            s.open = true;
+            botSay(s, ['Bot réouvert. Les clients peuvent de nouveau vous contacter.']);
+            return;
+          }
+          var absentMatch = raw.match(/^#absent\b\s*([\s\S]*)$/i);
+          if (absentMatch) {
+            var custom = absentMatch[1].trim();
+            if (!custom) {
+              openAbsentPanel();
+              botSay(s, [
+                s.away === sec.defaultAway
+                  ? 'Écrivez votre message d’absence après #absent, par exemple : #absent De retour à 14h, merci !'
+                  : 'Message d’absence actuel : « ' +
+                    s.away +
+                    ' ». Pour le changer, tapez #absent suivi de votre texte.'
+              ]);
+              return;
+            }
+            s.open = false;
+            s.away = custom;
+            botSay(s, [
+              'Message d’absence enregistré et bot mis en pause. Les clients verront :\n« ' +
+                custom +
+                ' »\nTapez #open pour rouvrir.'
+            ]);
+            return;
+          }
+          botSay(s, ['Commande non reconnue. Commandes du gérant : #pause, #open, #absent suivi de votre message.']);
+        }
+
+        function respond(s, rawText, owner) {
+          var sec = SECTORS[s.key];
+          var raw = String(rawText || '').trim();
+          if (!raw) return;
+          if (raw.charAt(0) === '#') {
+            ownerCommand(s, raw);
+            return;
+          }
+
+          if (!s.open) {
+            botSay(s, [s.away]);
+            return;
+          }
+
+          var t = norm(raw);
+
+          if (/^(bonjour|salut|bonsoir|hello|coucou|yo\b)/.test(t)) {
+            botSay(s, [sec.greeting]);
+            return;
+          }
+          if (/\bmerci\b/.test(t)) {
+            botSay(s, ['Avec plaisir ! Je peux aussi vous montrer le catalogue, prendre une commande ou vous donner nos horaires.']);
+            return;
+          }
+          if (/(horaire|horaires|ouvert|ouverture|fermeture|quelle heure|a quelle heure)/.test(t)) {
+            botSay(s, ['Nos horaires : ' + sec.hours]);
+            return;
+          }
+          if (/(adresse|localisation|situe|situee|comment venir|ou etes vous|ou est la boutique|ou est le maquis)/.test(t)) {
+            botSay(s, ['Notre adresse : ' + sec.address]);
+            return;
+          }
+          if (/(catalogue|prix|tarif|tarifs|carte|liste|produits|articles|vendez|combien)/.test(t)) {
+            showCatalog(s);
+            return;
+          }
+
+          if (s.step === 'choosing') {
+            var inOrder = parseItems(sec, t);
+            if (!inOrder.length) {
+              botSay(s, [
+                'Je n’ai pas trouvé cet article. Voici notre catalogue :\n' +
+                  menuLines(sec) +
+                  '\n\nRépondez avec le nom de l’article, par exemple : « 2 ' +
+                  sec.items[0].name.toLowerCase() +
+                  ' ».'
+              ]);
+              return;
+            }
+            addOrderItems(s, inOrder);
+            return;
+          }
+
+          if (s.step === 'delivery') {
+            finishOrder(s, raw, t);
+            return;
+          }
+
+          if (/(commande|commander|acheter|je prends|je veux|je voudrais|je souhaite)/.test(t)) {
+            startOrder(s, raw);
+            return;
+          }
+
+          var direct = parseItems(sec, t);
+          if (direct.length) {
+            startOrder(s, raw);
+            return;
+          }
+
+          botSay(s, [
+            'Je n’ai pas bien compris votre message. Vous pouvez demander le catalogue et les prix, passer une commande, ou demander nos horaires et notre adresse.'
+          ]);
+        }
+
+        function submitMessage(rawText, kind) {
+          var s = current();
+          var value = String(rawText || '').trim();
+          if (!value || s.busy) return;
+          var isOwner = kind === 'owner' || value.charAt(0) === '#';
+          s.messages.push({ from: isOwner ? 'owner' : 'me', text: value, time: nowTime() });
+          renderChat();
+          respond(s, value, isOwner);
+        }
+
+        function resetConversation() {
+          var s = current();
+          var sec = SECTORS[s.key];
+          s.token += 1;
+          s.busy = false;
+          s.open = true;
+          s.away = sec.defaultAway;
+          s.step = 'idle';
+          s.cart = [];
+          s.messages = [{ from: 'bot', text: sec.greeting, time: nowTime() }];
+          el.absentForm.hidden = true;
+          el.chatInput.value = '';
+          renderChat();
+          updateUI();
+        }
+
+        function selectSector(key) {
+          if (!SECTORS[key]) return;
+          currentKey = key;
+          el.tabs.forEach(function (tab) {
+            var active = tab.dataset.sector === key;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+          });
+          getState(key);
+          renderChat();
+          updateUI();
+        }
+
+        el.composer.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (isCurrentBusy()) return;
+          var value = el.chatInput.value;
+          if (!value.trim()) return;
+          el.chatInput.value = '';
+          submitMessage(value, 'client');
+        });
+
+        el.quickButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            if (button.dataset.quick === 'catalog') {
+              submitMessage('Voir le catalogue et les prix', 'client');
+            } else if (button.dataset.quick === 'order') {
+              submitMessage('Passer une commande', 'client');
+            }
+          });
+        });
+
+        el.cmdButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var cmd = button.dataset.cmd;
+            if (cmd === '#absent') {
+              if (el.absentForm.hidden) {
+                openAbsentPanel();
+              } else {
+                el.absentForm.hidden = true;
+              }
+              return;
+            }
+            submitMessage(cmd, 'owner');
+          });
+        });
+
+        el.absentForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (isCurrentBusy()) return;
+          var custom = el.absentInput.value.trim();
+          el.absentForm.hidden = true;
+          submitMessage(custom ? '#absent ' + custom : '#absent', 'owner');
+        });
+
+        el.resetBtn.addEventListener('click', function () {
+          resetConversation();
+          el.chatInput.focus();
+        });
+
+        el.tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            selectSector(tab.dataset.sector);
+          });
+        });
+
+        el.waLinks.forEach(function (link) {
+          link.href = WHATSAPP_LINK;
+          link.target = '_blank';
+          link.rel = 'noopener';
+        });
+
+        selectSector(currentKey);
+        renderChat();
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>
